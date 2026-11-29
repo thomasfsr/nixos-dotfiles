@@ -1,0 +1,92 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 14,
+    "spacing": 4,
+    "margin": 0,
+
+    // Choose the order of the modules
+    "modules-left": [
+      "custom/launcher",
+      "ext/workspaces"
+    ],
+    "modules-center": [
+      "clock"
+    ],
+
+    "custom/window": {
+        "exec": "mmsg watch focusing-client | jq --unbuffered -r '.title // \"\"'",
+        "return-type": "text"
+    },
+    "modules-right": [
+        "custom/brightness",
+        "battery",
+        "custom/system",
+        "custom/volume",
+        "network"
+    ],
+    // Modules configuration
+    "ext/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "warp-on-scroll": false,
+        "format": "{name}",
+        "on-click": "activate",
+        "persistent-workspaces": {
+            "*" : 9
+        }
+    },
+    "ext/window" : {
+        "max-length": 40,
+        "seperate-outputs": false
+    },
+    "tray": {
+        "spacing": 10
+    },
+
+    "clock": {
+        "format": "󰥔 {:%a, %d. %b %H:%M}",
+        "tooltip-format": "<tt><big>{calendar}</big></tt>",
+        "calendar": {
+          "format": {
+            "today": "<span background='#a6e3a1' color='#0a0a10'><b>{}</b></span>"
+          }
+    },
+    "on-click": "exec google-chrome-stable --app=https://calendar.google.com"
+    },
+
+    "custom/system": {
+        "exec": "bash ~/.config/waybar/scripts/system.sh",
+        "interval": 1,
+        "on-click": "bash ~/.config/waybar/scripts/toggle-system.sh"
+    },
+    "battery": {
+        "states": {
+            "good": 95,
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon} {capacity}%",
+        "format-plugged": "{capacity}%  ",
+        "format-icons": ["", "", "", "", ""]
+    },
+    "network": {
+        "format": "󰖩 ",
+        "format-disconnected": "󰖪 ",
+        "on-click": "foot --title 'nmtui-popup' --window-size-chars 100x30 sh -c 'sleep 0.3 && nmtui'"
+    },
+    "custom/brightness": {
+        "exec": "brightnessctl -m | cut -d, -f4 | tr -d '%'",
+        "signal": 8,
+        "format": " {}%"
+    },
+    "custom/volume": {
+        "exec": "wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{if ($3==\"[MUTED]\") print \"󰸈 \"; else print \"󰕿 \"int($2*100)\"%\"}'",
+        "signal": 9,
+        "format": "{}"
+    },
+    "custom/launcher": {
+        "format": "  ",
+        "on-click": "rofi -show drun"
+    }
+}
