@@ -44,6 +44,7 @@ in
       ll = "eza -lah --icons";
       la = "eza -a --icons";
       lt = "eza --tree --level=2 --icons";
+      wr = "kill -SIGUSR1 $(pidof waybar)";
     };
 
     initContent = ''
