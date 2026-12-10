@@ -14,10 +14,6 @@
       "clock"
     ],
 
-    "custom/window": {
-        "exec": "mmsg watch focusing-client | jq --unbuffered -r '.title // \"\"'",
-        "return-type": "text"
-    },
     "modules-right": [
         "custom/brightness",
         "battery",
@@ -63,7 +59,7 @@
 
     "memory": {
       "interval": 30,
-      "format": " {}%",
+      "format": " {}%",
       "max-length": 10
     },
 
