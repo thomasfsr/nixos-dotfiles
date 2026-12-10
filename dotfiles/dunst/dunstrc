@@ -4,7 +4,7 @@
     width = (100, 300)
     height = (0, 150)
 
-    font = Victor Mono 11
+    font = monospace 11
     alignment = center
     vertical_alignment = center
 
