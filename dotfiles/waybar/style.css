@@ -1,5 +1,6 @@
 * {
-  font-family: "Terminess Nerd Font";
+  /* font-family: "Terminess Nerd Font"; */
+  font-family: "monospace";
   font-size: 14px;
 }
 
@@ -65,8 +66,12 @@ window#waybar.hidden {
   color: #89b4fa;
 }
 
-#custom-system {
+#cpu {
   color: #f5c2e7;
+}
+
+#memory {
+  color: #cba6f7;
 }
 
 #custom-launcher {

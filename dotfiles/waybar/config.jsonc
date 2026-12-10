@@ -21,7 +21,8 @@
     "modules-right": [
         "custom/brightness",
         "battery",
-        "custom/system",
+        "cpu",
+        "memory",
         "custom/volume",
         "network"
     ],
@@ -51,8 +52,19 @@
           "format": {
             "today": "<span background='#a6e3a1' color='#0a0a10'><b>{}</b></span>"
           }
+        }
     },
-    "on-click": "exec google-chrome-stable --app=https://calendar.google.com"
+
+    "cpu": {
+      "interval": 10,
+      "format": " {}%",
+      "max-length": 10
+    },
+
+    "memory": {
+      "interval": 30,
+      "format": " {}%",
+      "max-length": 10
     },
 
     "custom/system": {
