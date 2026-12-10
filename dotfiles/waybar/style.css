@@ -4,8 +4,8 @@
 }
 
 tooltip {
-  background: #0a0a1a;
-  border: 1px solid #00000c;
+  background: #000000;
+  border-color: #000000;
 }
 
 tooltip label {
@@ -32,10 +32,9 @@ tooltip label {
 
 window#waybar {
   min-height: 14px;
-  background: #0a0a1a;
+  background: #000000;
   color: #ffffff;
   border-radius: 0px;
-  border: 1px solid #00000c;
 }
 
 window#waybar.hidden {
