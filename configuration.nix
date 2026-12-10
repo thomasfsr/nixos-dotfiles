@@ -67,7 +67,7 @@
       inter
       noto-fonts
       openmoji-color
-      nerd-fonts.jetbrains-mono
+      nerd-fonts.victor-mono
       nerd-fonts.terminess-ttf
     ];
 
@@ -80,7 +80,7 @@
           "Noto Sans"
         ];
         serif = [ "Noto Serif" ];
-        monospace = [ "Terminess Nerd Font" ];
+        monospace = [ "VictorMono Nerd Font" ];
         emoji = [ "OpenMoji Color" ];
       };
     };

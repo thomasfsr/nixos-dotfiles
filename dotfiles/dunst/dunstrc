@@ -4,7 +4,7 @@
     width = (100, 300)
     height = (0, 150)
 
-    font = JetBrainsMono Nerd Font 11
+    font = VictorMono Nerd Font 11
     alignment = center
     vertical_alignment = center
 
