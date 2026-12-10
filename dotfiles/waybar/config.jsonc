@@ -8,12 +8,12 @@
     // Choose the order of the modules
     "modules-left": [
       "custom/launcher",
-      "ext/workspaces"
+      "ext/workspaces",
+      "tray"
     ],
     "modules-center": [
       "clock"
     ],
-
     "modules-right": [
         "custom/brightness",
         "battery",
@@ -37,6 +37,7 @@
         "max-length": 40,
         "seperate-outputs": false
     },
+
     "tray": {
         "spacing": 10
     },
