@@ -15,7 +15,7 @@ term = xterm-256color
 
 background-opacity = 0.85
 
-font-family = "VictorMono Nerd Font"
+font-family = "Victor Mono"
 
 font-size = 10
 font-feature = +feat +calt +liga +dlig
