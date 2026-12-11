@@ -1,5 +1,5 @@
 [global]
-    origin = bottom-center
+    origin = top-right
     offset = (0, 24)
     width = (100, 300)
     height = (0, 150)
