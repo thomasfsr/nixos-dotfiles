@@ -92,7 +92,8 @@
     "custom/volume": {
         "exec": "wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{if ($3==\"[MUTED]\") print \"󰸈 \"; else print \"󰕿 \"int($2*100)\"%\"}'",
         "signal": 9,
-        "format": "{}"
+        "format": "{}",
+        "on-click": "bash ~/.config/mango/scripts/volume-mute.sh"
     },
     "custom/launcher": {
         "format": "  ",
