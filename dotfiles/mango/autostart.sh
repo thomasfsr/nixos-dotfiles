@@ -23,6 +23,14 @@ wl-paste --type text --watch cliphist store >/dev/null 2>&1 &
 # inhibit by audio
 sway-audio-idle-inhibit >/dev/null 2>&1 &
 
-swaybg -i ~/.config/mango/wallpaper/purple_desert.jpg -m fill >/dev/null 2>&1 &
+HOUR=$(date +%H)
+
+if (( HOUR >= 6 && HOUR < 17 )); then
+    WALLPAPER="$HOME/.config/mango/wallpaper/a_bird_on_a_branch.jpg"
+else
+    WALLPAPER="$HOME/.config/mango/wallpaper/nix.png"
+fi
+
+swaybg -i "$WALLPAPER" -m fill >/dev/null 2>&1 &
 
 waybar -c ~/.config/waybar/config.jsonc -s ~/.config/waybar/style.css >/dev/null 2>&1 &
