@@ -156,4 +156,47 @@ in
       size = 10;
     };
   };
+
+  systemd.user.services = {
+    wallpaper = {
+      Unit = {
+        Description = "Dynamic MangoWM wallpaper";
+      };
+
+      Service = {
+        Type = "simple";
+        ExecStart = "%h/.config/mango/scripts/wallpaper.sh";
+      };
+    };
+
+    wallpaper-refresh = {
+      Unit = {
+        Description = "Refresh MangoWM wallpaper";
+      };
+
+      Service = {
+        Type = "oneshot";
+        ExecStart = "${pkgs.systemd}/bin/systemctl --user restart wallpaper.service";
+      };
+    };
+  };
+
+  systemd.user.timers.wallpaper = {
+    Unit = {
+      Description = "Schedule wallpaper changes";
+    };
+
+    Timer = {
+      OnCalendar = [
+        "*-*-* 06:00:00"
+        "*-*-* 17:00:00"
+      ];
+      Persistent = true;
+      Unit = "wallpaper-refresh.service";
+    };
+
+    Install = {
+      WantedBy = [ "timers.target" ];
+    };
+  };
 }

@@ -23,14 +23,15 @@ wl-paste --type text --watch cliphist store >/dev/null 2>&1 &
 # inhibit by audio
 sway-audio-idle-inhibit >/dev/null 2>&1 &
 
-HOUR=$(date +%H)
+# Systemd user environment
+systemctl --user import-environment \
+    WAYLAND_DISPLAY \
+    DISPLAY \
+    XDG_CURRENT_DESKTOP \
+    PATH
 
-if (( HOUR >= 6 && HOUR < 17 )); then
-    WALLPAPER="$HOME/.config/mango/wallpaper/a_bird_on_a_branch.jpg"
-else
-    WALLPAPER="$HOME/.config/mango/wallpaper/shibainu.jpeg"
-fi
-
-swaybg -i "$WALLPAPER" -m fill >/dev/null 2>&1 &
+# Start wallpaper and its scheduler
+systemctl --user restart wallpaper.service
+systemctl --user start wallpaper.timer
 
 waybar -c ~/.config/waybar/config.jsonc -s ~/.config/waybar/style.css >/dev/null 2>&1 &
