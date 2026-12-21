@@ -3,9 +3,9 @@
 HOUR=$(date +%H)
 
 if (( HOUR >= 6 && HOUR < 17 )); then
-    WALLPAPER="$HOME/.config/mango/wallpaper/a_bird_on_a_branch.jpg"
+    WALLPAPER="$HOME/.config/mango/wallpaper/fuba-samurai.png"
 else
-    WALLPAPER="$HOME/.config/mango/wallpaper/shibainu.jpeg"
+    WALLPAPER="$HOME/.config/mango/wallpaper/fuba-knight.png"
 fi
 
 exec swaybg -i "$WALLPAPER" -m fill
